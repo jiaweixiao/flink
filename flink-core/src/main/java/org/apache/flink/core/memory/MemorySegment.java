@@ -244,6 +244,10 @@ public final class MemorySegment {
                 throw new IllegalStateException("MemorySegment can be freed only once!");
             }
         } else {
+            // Zero the on-heap byte array before releasing references
+            // if (heapMemory != null) {
+            //     Arrays.fill(heapMemory, (byte) 0);
+            // }
             // this ensures we can place no more data and trigger
             // the checks for the freed segment
             address = addressLimit + 1;
